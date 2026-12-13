@@ -38,10 +38,10 @@ jobs:
           }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Cache dependencias vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: C:\vcpkg\installed
           key: vcpkg-x64-windows-v1
@@ -67,7 +67,7 @@ jobs:
         run: cmake --build build --config Release --target terminal-emulator-tests diagnostic-registry-tests filemanager-tests configuracion-tests eventbus-tests menu-tests assetmanager-tests texturemanager-tests estructuras-tests rendering-tests scripts-tests scripts-runtime-tests audio-tests interface-component-tests barra-progreso-tests scripts-java-tests model-serialization-tests manifiesto-assets-tests orquestador-estado-tests tema-tests comandos-tests escena-serializacion-tests proceso-tests prefab-tests catalogo-componentes-tests interfaces-juego-tests uniformes-vulkan-tests
 
       - name: Ejecutar pruebas
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 5
           max_attempts: 3
@@ -103,7 +103,7 @@ jobs:
           & $iscc "FunshiEngineGL\packaging\FunshiEngineVK_setup.iss"
 
       - name: Subir setup.exe como artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: setup-windows
           path: FunshiEngineGL\packaging\dist\instalador\*.exe
@@ -130,7 +130,7 @@ jobs:
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Instalar dependencias
         run: |
@@ -158,7 +158,7 @@ jobs:
         run: cmake --build build --target terminal-emulator-tests diagnostic-registry-tests filemanager-tests configuracion-tests eventbus-tests menu-tests assetmanager-tests texturemanager-tests estructuras-tests rendering-tests scripts-tests scripts-runtime-tests audio-tests interface-component-tests barra-progreso-tests scripts-java-tests model-serialization-tests manifiesto-assets-tests orquestador-estado-tests tema-tests comandos-tests escena-serializacion-tests proceso-tests catalogo-componentes-tests interfaces-juego-tests uniformes-vulkan-tests
 
       - name: Ejecutar pruebas
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 5
           max_attempts: 3
@@ -183,7 +183,7 @@ jobs:
             "FunshiEngineVK-${{ steps.ver.outputs.version }}-linux-x64.run"
 
       - name: Subir instalador .run como artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: installer-linux
           path: ./FunshiEngineVK-*-linux-x64.run
@@ -197,12 +197,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: setup-windows
           path: release
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: installer-linux
           path: release
